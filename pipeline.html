@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研发管线 | MediJet Therapeutic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #C41E3A;
+            --deep-red: #8B0000;
+            --light-red: #FF4D6D;
+            --white: #FFFFFF;
+            --off-white: #FDF8F8;
+            --gray-bg: #F8F9FA;
+            --text-dark: #1D1D1F;
+            --text-gray: #6E6E73;
+            --border: #D2D2D7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Inter', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            opacity: 1;
+            transition: opacity 0.2s, color 0.2s;
+            padding: 6px 0;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+        .nav-links a.active { opacity: 1; color: var(--primary-red); }
+
+        /* Hero */
+        .page-hero {
+            padding: 140px 60px 80px;
+            text-align: center;
+            background: var(--gray-bg);
+        }
+
+        .page-hero h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: var(--primary-red);
+        }
+
+        .page-hero p {
+            font-size: 17px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Pipeline 阶段图例 */
+        .pipeline-legend {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 50px 60px 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-pcc { background: var(--primary-red); }
+        .dot-screening { background: #E57A00; }
+        .dot-target { background: #888; }
+
+        /* Pipeline 主表格 - 诺华/辉瑞风格 */
+        .pipeline-section {
+            padding: 30px 60px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pipeline-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pipeline-table thead th {
+            text-align: left;
+            padding: 18px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+            background: var(--gray-bg);
+            position: sticky;
+            top: 60px;
+            z-index: 10;
+        }
+
+        .pipeline-table thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+        .pipeline-table thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .pipeline-table tbody tr {
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            transition: background 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .pipeline-table tbody tr:hover {
+            background: var(--off-white);
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.06);
+        }
+
+        .pipeline-table tbody td {
+            padding: 25px 20px;
+            vertical-align: top;
+        }
+
+        .project-id {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .project-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        .project-therapy {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .project-tech {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        /* 进度条风格 */
+        .stage-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stage-track {
+            flex: 1;
+            height: 8px;
+            background: #E5E5EA;
+            border-radius: 4px;
+            min-width: 120px;
+            position: relative;
+        }
+
+        .stage-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        .pipeline-table tbody tr:hover .fill-pcc { width: 75%; }
+        .pipeline-table tbody tr:hover .fill-screening { width: 40%; }
+        .pipeline-table tbody tr:hover .fill-target { width: 20%; }
+
+        .fill-pcc { background: linear-gradient(90deg, var(--primary-red), var(--light-red)); width: 65%; }
+        .fill-screening { background: linear-gradient(90deg, #FF9500, #FFB800); width: 30%; }
+        .fill-target { background: linear-gradient(90deg, #8E8E93, #AEAEB2); width: 10%; }
+
+        .stage-label {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .label-pcc {
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--primary-red);
+        }
+
+        .label-screening {
+            background: rgba(255, 149, 0, 0.1);
+            color: #E57A00;
+        }
+
+        .label-target {
+            background: rgba(142, 142, 147, 0.1);
+            color: #888;
+        }
+
+        /* Pipeline卡片视图 */
+        .pipeline-cards {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 30px 60px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pipeline-cards.active {
+            display: grid;
+        }
+
+        .pipeline-table-wrap {
+            padding: 0 0 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pipeline-table-wrap.hidden {
+            display: none;
+        }
+
+        .pipeline-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .pipeline-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+            border-color: rgba(196, 30, 58, 0.2);
+        }
+
+        .pipeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .pipeline-card.pcc::before { background: var(--primary-red); }
+        .pipeline-card.screening::before { background: #FF9500; }
+        .pipeline-card.target::before { background: #888; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .card-id {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .card-stage-badge {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-pcc {
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--primary-red);
+        }
+
+        .badge-screening {
+            background: rgba(255, 149, 0, 0.1);
+            color: #E57A00;
+        }
+
+        .badge-target {
+            background: rgba(142, 142, 147, 0.1);
+            color: #888;
+        }
+
+        .card-body h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card-meta-item {
+            font-size: 12px;
+        }
+
+        .card-meta-item span {
+            color: var(--text-gray);
+        }
+
+        /* 视图切换 */
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            padding: 30px 60px 0;
+        }
+
+        .view-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 980px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-gray);
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .view-btn.active {
+            background: var(--text-dark);
+            color: var(--white);
+            border-color: var(--text-dark);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 35px 60px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            nav { padding: 0 25px; }
+            .page-hero { padding: 120px 25px 60px; }
+            .pipeline-legend { gap: 20px; padding: 40px 25px 20px; }
+            .pipeline-section { padding: 30px 25px 80px; }
+            .pipeline-cards { padding: 30px 25px 80px; }
+            .view-toggle { padding: 30px 25px 0; }
+            .pipeline-table tbody td { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="logo.png" alt="MediJet">
+            <span class="nav-logo-text">MediJet Therapeutic</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="pipeline.html" class="active">研发管线</a></li>
+            <li><a href="investor.html">投资者关系</a></li>
+            <li><a href="index.html#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-hero">
+        <h1>研发<span>管线</span></h1>
+        <p>差异化的创新药物管线，基于多元化的技术平台，覆盖未被满足的临床需求</p>
+    </header>
+
+    <div class="pipeline-legend fade-in">
+        <div class="legend-item">
+            <div class="legend-dot dot-pcc"></div>
+            <span>PCC 候选化合物确认</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot dot-screening"></div>
+            <span>筛选 化合物筛选阶段</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot dot-target"></div>
+            <span>靶点调研 靶点研究阶段</span>
+        </div>
+    </div>
+
+    <div class="view-toggle">
+        <button class="view-btn active" onclick="switchView('table')">表格视图</button>
+        <button class="view-btn" onclick="switchView('cards')">卡片视图</button>
+    </div>
+
+    <!-- 表格视图 -->
+    <div class="pipeline-table-wrap">
+        <table class="pipeline-table">
+            <thead>
+                <tr>
+                    <th>项目</th>
+                    <th>治疗领域</th>
+                    <th>技术平台</th>
+                    <th>研发阶段</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="fade-in">
+                    <td>
+                        <div class="project-id">MG401</div>
+                        <div class="project-name">小核酸抗凝血项目</div>
+                        <div class="project-desc">采用小核酸干扰技术，靶向凝血相关通路，开发新型抗凝血药物</div>
+                    </td>
+                    <td class="project-therapy">心脑血管</td>
+                    <td class="project-tech">小核酸</td>
+                    <td>
+                        <div class="stage-bar">
+                            <div class="stage-track">
+                                <div class="stage-fill fill-pcc"></div>
+                            </div>
+                            <span class="stage-label label-pcc">PCC</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="fade-in">
+                    <td>
+                        <div class="project-id">MG402</div>
+                        <div class="project-name">靶点及适应症：待披露</div>
+                        <div class="project-desc">利用AI辅助药物设计和高通量筛选技术，加速候选分子的发现与优化</div>
+                    </td>
+                    <td class="project-therapy">—</td>
+                    <td class="project-tech">小分子</td>
+                    <td>
+                        <div class="stage-bar">
+                            <div class="stage-track">
+                                <div class="stage-fill fill-screening"></div>
+                            </div>
+                            <span class="stage-label label-screening">筛选</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="fade-in">
+                    <td>
+                        <div class="project-id">MG403</div>
+                        <div class="project-name">靶点及适应症：待披露</div>
+                        <div class="project-desc">基于公司核心技术平台开发的创新药物项目，正在开展靶点验证和先导化合物筛选</div>
+                    </td>
+                    <td class="project-therapy">—</td>
+                    <td class="project-tech">待定</td>
+                    <td>
+                        <div class="stage-bar">
+                            <div class="stage-track">
+                                <div class="stage-fill fill-screening"></div>
+                            </div>
+                            <span class="stage-label label-screening">筛选</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr class="fade-in">
+                    <td>
+                        <div class="project-id">MG404</div>
+                        <div class="project-name">靶点及适应症：待披露</div>
+                        <div class="project-desc">围绕未满足的临床需求进行靶点调研与文献分析，为后续研发奠定基础</div>
+                    </td>
+                    <td class="project-therapy">—</td>
+                    <td class="project-tech">待定</td>
+                    <td>
+                        <div class="stage-bar">
+                            <div class="stage-track">
+                                <div class="stage-fill fill-target"></div>
+                            </div>
+                            <span class="stage-label label-target">靶点调研</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 卡片视图 -->
+    <div class="pipeline-cards">
+        <div class="pipeline-card pcc fade-in">
+            <div class="card-header">
+                <span class="card-id">MG401</span>
+                <span class="card-stage-badge badge-pcc">PCC</span>
+            </div>
+            <div class="card-body">
+                <h4>小核酸抗凝血项目</h4>
+                <p>采用小核酸干扰技术，靶向凝血相关通路，开发新型抗凝血药物。相较于传统抗凝药物，具有起效快、副作用小的潜在优势。</p>
+                <div class="card-meta">
+                    <div class="card-meta-item">适应症：<span>抗凝血</span></div>
+                    <div class="card-meta-item">平台：<span>小核酸</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pipeline-card screening fade-in">
+            <div class="card-header">
+                <span class="card-id">MG402</span>
+                <span class="card-stage-badge badge-screening">筛选</span>
+            </div>
+            <div class="card-body">
+                <h4>靶点及适应症：待披露</h4>
+                <p>利用AI辅助药物设计和高通量筛选技术，加速候选分子的发现与优化。目前处于化合物筛选阶段。</p>
+                <div class="card-meta">
+                    <div class="card-meta-item">状态：<span>筛选中</span></div>
+                    <div class="card-meta-item">平台：<span>小分子</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pipeline-card screening fade-in">
+            <div class="card-header">
+                <span class="card-id">MG403</span>
+                <span class="card-stage-badge badge-screening">筛选</span>
+            </div>
+            <div class="card-body">
+                <h4>靶点及适应症：待披露</h4>
+                <p>基于公司核心技术平台开发的创新药物项目，目前正在开展靶点验证和先导化合物筛选工作。</p>
+                <div class="card-meta">
+                    <div class="card-meta-item">状态：<span>筛选中</span></div>
+                    <div class="card-meta-item">平台：<span>待定</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pipeline-card target fade-in">
+            <div class="card-header">
+                <span class="card-id">MG404</span>
+                <span class="card-stage-badge badge-target">靶点调研</span>
+            </div>
+            <div class="card-body">
+                <h4>靶点及适应症：待披露</h4>
+                <p>项目处于靶点研究阶段，围绕未满足的临床需求进行靶点调研与文献分析，为后续研发奠定基础。</p>
+                <div class="card-meta">
+                    <div class="card-meta-item">状态：<span>靶点调研</span></div>
+                    <div class="card-meta-item">平台：<span>待定</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 MediJet Therapeutic 麦捷（天津）医药科技有限公司 版权所有</p>
+    </footer>
+
+    <script>
+        function switchView(view) {
+            const tableWrap = document.querySelector('.pipeline-table-wrap');
+            const cardsWrap = document.querySelector('.pipeline-cards');
+            const btns = document.querySelectorAll('.view-btn');
+
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (view === 'table') {
+                tableWrap.classList.remove('hidden');
+                cardsWrap.classList.remove('active');
+            } else {
+                tableWrap.classList.add('hidden');
+                cardsWrap.classList.add('active');
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

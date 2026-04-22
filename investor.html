@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投资者关系 | MediJet Therapeutic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #C41E3A;
+            --deep-red: #8B0000;
+            --light-red: #FF4D6D;
+            --white: #FFFFFF;
+            --off-white: #FDF8F8;
+            --gray-bg: #F8F9FA;
+            --text-dark: #1D1D1F;
+            --text-gray: #6E6E73;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'Inter', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+            opacity: 1;
+            transition: opacity 0.2s, color 0.2s;
+            padding: 6px 0;
+        }
+
+        .nav-links a:hover { opacity: 1; }
+        .nav-links a.active { opacity: 1; color: var(--primary-red); }
+
+        /* Hero */
+        .page-hero {
+            padding: 140px 60px 80px;
+            text-align: center;
+            background: var(--gray-bg);
+        }
+
+        .page-hero h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span { color: var(--primary-red); }
+
+        .page-hero p {
+            font-size: 17px;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* 正在筹备 */
+        .ir-coming {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 60px;
+        }
+
+        .ir-card {
+            text-align: center;
+            max-width: 520px;
+        }
+
+        .ir-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .ir-card h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+        }
+
+        .ir-card p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .ir-contact {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .ir-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .ir-contact-item span {
+            color: var(--text-gray);
+        }
+
+        /* 占位区域 - 未来可扩展 */
+        .ir-placeholder {
+            padding: 60px;
+            background: var(--off-white);
+        }
+
+        .placeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .placeholder-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        .placeholder-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #CCC;
+        }
+
+        .placeholder-card p {
+            font-size: 13px;
+            color: #AAA;
+        }
+
+        /* 报告链接 */
+        .ir-reports {
+            padding: 40px 60px 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .ir-reports h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .report-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 25px;
+            background: var(--white);
+            border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.06);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .report-item:hover {
+            transform: translateX(8px);
+            border-color: var(--primary-red);
+            box-shadow: 0 8px 30px rgba(196, 30, 58, 0.08);
+        }
+
+        .report-item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .report-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--off-white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .report-item:hover .report-icon {
+            background: var(--primary-red);
+        }
+
+        .report-item:hover .report-icon::before {
+            filter: brightness(0) invert(1);
+        }
+
+        .report-info h4 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .report-info span {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .report-arrow {
+            font-size: 18px;
+            color: #CCC;
+            transition: all 0.25s ease;
+        }
+
+        .report-item:hover .report-arrow {
+            color: var(--primary-red);
+            transform: translateX(5px);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 35px 60px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 0 25px; }
+            .page-hero { padding: 120px 25px 60px; }
+            .ir-coming { padding: 60px 25px; }
+            .ir-reports { padding: 30px 25px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="logo.png" alt="MediJet">
+            <span class="nav-logo-text">MediJet Therapeutic</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="pipeline.html">研发管线</a></li>
+            <li><a href="investor.html" class="active">投资者关系</a></li>
+            <li><a href="index.html#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-hero">
+        <h1>投资者<span>关系</span></h1>
+        <p>我们是麦捷医药通往资本市场的桥梁，期待与投资人共同成长</p>
+    </header>
+
+    <section class="ir-coming">
+        <div class="ir-card fade-in">
+            <span class="ir-icon">📋</span>
+            <h2>页面正在筹备中</h2>
+            <p>投资者关系专区正在紧张建设中，财务信息、公司介绍、股东资料等相关内容将陆续与各位见面。如您有投资合作意向，欢迎通过下方联系方式与我们取得联系。</p>
+            <div class="ir-contact">
+                <div class="ir-contact-item">
+                    📧 <span>邮箱</span> contact@medijet.com
+                </div>
+                <div class="ir-contact-item">
+                    📍 <span>地址</span> 天津天开园南开园
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ir-placeholder">
+        <div class="placeholder-grid">
+            <div class="placeholder-card fade-in">
+                <h4>财务信息</h4>
+                <p>即将上线</p>
+            </div>
+            <div class="placeholder-card fade-in">
+                <h4>公司介绍</h4>
+                <p>即将上线</p>
+            </div>
+            <div class="placeholder-card fade-in">
+                <h4>股东资料</h4>
+                <p>即将上线</p>
+            </div>
+            <div class="placeholder-card fade-in">
+                <h4>新闻动态</h4>
+                <p>即将上线</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ir-reports">
+        <h3 class="fade-in">报告与披露</h3>
+        <div class="report-list">
+            <a href="javascript:void(0)" class="report-item fade-in">
+                <div class="report-item-left">
+                    <div class="report-icon">📊</div>
+                    <div class="report-info">
+                        <h4>2026年Q1季报（研究进展）</h4>
+                        <span>2026年第一季度 · 研究进展更新</span>
+                    </div>
+                </div>
+                <div class="report-arrow">→</div>
+            </a>
+            <a href="javascript:void(0)" class="report-item fade-in">
+                <div class="report-item-left">
+                    <div class="report-icon">📈</div>
+                    <div class="report-info">
+                        <h4>2026年Q1季报（投资者关系）</h4>
+                        <span>2026年第一季度 · 投资者关系更新</span>
+                    </div>
+                </div>
+                <div class="report-arrow">→</div>
+            </a>
+            <a href="javascript:void(0)" class="report-item fade-in">
+                <div class="report-item-left">
+                    <div class="report-icon">🔒</div>
+                    <div class="report-info">
+                        <h4>2026年Q1财报（权限）</h4>
+                        <span>2026年第一季度 · 财务报告（受限访问）</span>
+                    </div>
+                </div>
+                <div class="report-arrow">→</div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 MediJet Therapeutic 麦捷（天津）医药科技有限公司 版权所有</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
